@@ -1,0 +1,7 @@
+.cache/
+dist/
+__pycache__/
+*.pyc
+*.zdict
+*.npz
+*.tmp
