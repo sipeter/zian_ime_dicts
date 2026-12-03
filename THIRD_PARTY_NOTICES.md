@@ -21,3 +21,8 @@ This repository builds `zian_frost.zdict`, an independent GPL-3.0 external dicti
    - **BELLE open_source_0.5M**: https://huggingface.co/datasets/BelleGroup/train_0.5M_CN (Apache-2.0)
    - **Chinese Wikipedia filtered dump**: https://huggingface.co/datasets/pleisto/wikipedia-cn-20230720-filtered (CC BY-SA 4.0)
    - Usage: Used offline by `scripts/prepare_corpus.py` and `scripts/train_models.py` to compute association pairs and train compact int8 neural scoring weights embedded in `zian_frost.zdict`.
+
+4. **rime-wanxiang-data (万象中文语法模型 `wanxiang-lts-zh-hans.gram`)**
+   - Repository: https://github.com/amzxyz/rime-wanxiang-data (LTS Release)
+   - License: Creative Commons Attribution 4.0 International (CC-BY-4.0) — https://creativecommons.org/licenses/by/4.0/
+   - Modifications & Usage: Converted offline by `scripts/build_zgram.cpp` from Rime `Rime::Grammar/1.0` Double-Array Trie into ZianIME's compact read-only `ZGRAM01` hash-bucket format (`zian_wanxiang.zgram`), pruned by per-length score quotas to the top 4,560,000 Chinese 2–4 character contextual collocations for zero-copy `mmap` lookup on Android and Windows.
