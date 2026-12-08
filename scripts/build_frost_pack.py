@@ -185,6 +185,15 @@ def derive_bigrams_from_lexicon(
     return candidates[:max_edges]
 
 
+def _parse_finite_float(text: str) -> float | None:
+    """Parse finite numeric weight; reject 'nan'/'inf' so pinyin 'nan' is never treated as a weight."""
+    try:
+        val = float(text)
+    except ValueError:
+        return None
+    return val if math.isfinite(val) else None
+
+
 def parse_rime_dict_yaml(
     path: Path,
     phrase_py: dict[str, list[str]],
@@ -210,18 +219,17 @@ def parse_rime_dict_yaml(
             freq = 100.0
             if len(parts) >= 2:
                 col1 = parts[1].strip()
-                try:
-                    freq = float(col1)
+                parsed_weight = _parse_finite_float(col1)
+                if parsed_weight is not None:
+                    freq = parsed_weight
                     syls = annotate_word(word, phrase_py, char_py)
-                except ValueError:
+                else:
                     cand = [normalize_syllable(t) for t in col1.split()]
                     if all(c is not None for c in cand) and len(cand) == len(word):
                         syls = [c for c in cand if c is not None]
                     if len(parts) >= 3:
-                        try:
-                            freq = float(parts[2].strip())
-                        except ValueError:
-                            freq = 100.0
+                        parsed_freq = _parse_finite_float(parts[2].strip())
+                        freq = parsed_freq if parsed_freq is not None else 100.0
             else:
                 syls = annotate_word(word, phrase_py, char_py)
             if syls is None or len(syls) != len(word):
@@ -348,7 +356,7 @@ def main() -> int:
         metadata={
             "name": "白霜现代大词库",
             "pack_id": "zian-frost-v1",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "description": "基于开源白霜词库（50万+现代词汇），支持智能整句排序与上下文联想",
             "license": "GPL-3.0 (gaboolic/rime-frost; standalone external pack)",
         },

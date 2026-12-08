@@ -95,7 +95,7 @@ def _pack_lexicon_section(
     merged: dict[tuple[str, tuple[int, ...]], float] = {}
     for word, raw_syls, freq in lexicon:
         word = word.strip()
-        if not word or len(word) > max_word_len or freq <= 0:
+        if not word or len(word) > max_word_len or not math.isfinite(freq) or freq <= 0:
             continue
         syl_ids: list[int] = []
         valid = True
