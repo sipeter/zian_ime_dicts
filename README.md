@@ -8,12 +8,12 @@
 
 ---
 
-## 一、白霜现代大词库（`zian_frost.zdict` v1.0.0）
+## 一、白霜现代大词库（`zian_frost.zdict` v1.0.1）
 
 - **文件大小**：35.1 MB（单文件 `mmap` 只读挂载）
-- **词条数量**：528,316 条（8,327 规范单字 + 520,000 现代词组）
-- **联想搭配**：217,650 条
-- **端侧打分权重**：前向语义排序（32 维 int8，44,889 词）+ 上下文主题向量（64 维 int8，44,889 词）
+- **词条数量**：528,327 条（8,327 规范单字 + 520,000 现代词组）
+- **联想搭配**：217,710 条
+- **端侧打分权重**：前向语义排序（32 维 int8，44,892 词）+ 上下文主题向量（64 维 int8，44,892 词）
 - **适用模式**：同时支持 ZianIME 的 **26 键全拼、9 键拼音、小鹤双拼**
 
 ---
@@ -71,7 +71,7 @@ cl /O2 /EHsc /std:c++17 scripts\build_zgram.cpp /Fe:build_zgram.exe
 
 `zian_ime_dicts` provides independent, read-only external Pinyin dictionary & grammar packs for **ZianIME (Android & Windows)**:
 
-- **`zian_frost.zdict` (GPL-3.0)**: 528,316 entries, 217,650 association links, compact int8 forward & topic weights, 35.1 MB single `mmap` file, built from [gaboolic/rime-frost](https://github.com/gaboolic/rime-frost).
+- **`zian_frost.zdict` (GPL-3.0, v1.0.1)**: 528,327 entries, 217,710 association links, compact int8 forward & topic weights, 35.1 MB single `mmap` file, built from [gaboolic/rime-frost](https://github.com/gaboolic/rime-frost).
 - **`zian_wanxiang.zgram` (CC-BY-4.0)**: 4,560,000 Chinese contextual collocations in compact `ZGRAM01` `mmap` format (35.0 MB), converted and pruned from [amzxyz/rime-wanxiang-data](https://github.com/amzxyz/rime-wanxiang-data) (`wanxiang-lts-zh-hans.gram`).
 - **Install**: Download from [Releases](../../releases) and import via **ZianIME Settings → Pinyin → Import dictionary or grammar pack (.zdict / .zgram)**.
 - **Licenses**: See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
